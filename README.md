@@ -41,13 +41,21 @@ Ecowatt-QC is a Streamlit web application inspired by the French Écowatt projec
 2. **Create and sync the Python environment with uv**
    ```
    uv venv
-   uv pip install -r pyproject.toml
+   uv sync
    ```
 
 3. **Run the Streamlit app**
    ```
    uv run streamlit run StreamlitApp-Ecowatt-QC.py
    ```
+
+If you get an error like `ModuleNotFoundError: No module named '_loss'` while
+loading models, your scikit-learn version is not compatible with the serialized
+`.joblib` files. Re-sync dependencies with:
+
+```
+uv sync
+```
 
 ## Data Sources
 

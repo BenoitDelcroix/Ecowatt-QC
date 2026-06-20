@@ -41,9 +41,19 @@ def LoadModels():
 
     """
     print("[DEBUG] LoadModels() appelée - chargement des modèles depuis le disque.")
-    MeanModel = load(r'Models/MeanModel.joblib') 
-    Model_q95 = load(r'Models/Model_q95.joblib') 
-    Model_q99 = load(r'Models/Model_q99.joblib') 
+    try:
+        MeanModel = load(r'Models/MeanModel.joblib') 
+        Model_q95 = load(r'Models/Model_q95.joblib') 
+        Model_q99 = load(r'Models/Model_q99.joblib')
+    except ModuleNotFoundError as exc:
+        if "_loss" in str(exc):
+            st.error(
+                "Model loading failed due to a scikit-learn version mismatch. "
+                "The bundled models were serialized with scikit-learn 1.8.0. "
+                "Please run 'uv sync' to install pinned dependencies and retry."
+            )
+            st.stop()
+        raise
     
     return MeanModel, Model_q95, Model_q99
 
